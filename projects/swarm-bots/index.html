@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWARM Bots: four small robots that coordinate as a swarm | Rohan Darsi</title>
+    <meta name="description" content="A personal project to build four small, identical robots that coordinate with each other, as a scaled down demonstration of a robot swarm for search a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/custom.css">
+    <script src="/assets/js/script.js"></script>
+</head>
+<body>
+<nav>
+    <div class="left"><a href="/">Rohan Darsi</a></div>
+    <div class="right desktop-nav">
+        <a href="/"><span>Home</span></a>
+        <a href="/projects/"><span>Projects</span></a>
+        <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle menu"><i class="fa fa-bars fa-2x"></i></button>
+    <div class="mobile-nav">
+        <a href="/"><span>Home</span></a>
+        <a href="/projects/"><span>Projects</span></a>
+        <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+    </div>
+</nav>
+<div class="page">
+<div class="post-view">
+    <div class="summary">
+        <img src="/images/s_cad_iso.png" class="contain" alt="SWARM Bots robot assembly in Fusion 360 with the ArUco marker on the top plate">
+        <div class="title-header"><h1>SWARM Bots: four small robots that coordinate as a swarm</h1></div>
+        <p class="meta">Personal project · Nov 2026 to present · In progress</p>
+        <div class="project-description">
+            <h2>Project Overview</h2>
+            <p>A personal project to build four small, identical robots that coordinate with each other, as a scaled down demonstration of a robot swarm for search and rescue. An overhead webcam tracks an ArUco marker on each robot, a laptop runs the swarm controller, and each robot receives its wheel speed commands over WiFi. Using an overhead camera for localization sidesteps the hardest swarm problem, each robot knowing where it is, so the robots stay cheap and the work can focus on coordination.</p>
+        </div>
+        <div class="skills-card">
+            <h2>Skills Used</h2>
+            <div class="skills-list"><span class="skill">Fusion 360</span><span class="skill">MuJoCo simulation</span><span class="skill">Python</span><span class="skill">OpenCV (ArUco tracking)</span><span class="skill">ESP32 firmware (C++)</span><span class="skill">Soldering and bench testing</span><span class="skill">3D printing</span></div>
+        </div>
+    </div>
+    <div class="content">
+
+<h2>Status</h2>
+<p>The CAD, simulation, and swarm controller are complete for version 1, and the first robot&#x27;s electronics drive both motors over WiFi on the bench. The current challenge is battery power: the setup runs the WiFi firmware over USB but not from the battery, so I am adding a 5 V converter to test whether a regulated supply fixes it. Next is assembling robot 1 on its printed chassis and driving it under real camera tracking.</p>
+
+<h2>Simulation</h2>
+<div class="video-row">
+<video src="/images/swarm_sim.mp4" poster="/images/s_sim_poster.jpg" style="width:480px" muted loop playsinline controls preload="metadata" aria-label="Video of four simulated robots moving through six formations in MuJoCo"></video>
+<div><p>I built a MuJoCo simulation of four robots from the Fusion CAD, with the camera in the loop: the controller only sees what a simulated overhead camera detects. In 41 seconds the swarm forms a square, swaps diagonal corners through the middle, lines up, forms an outward facing diamond, rotates as a circle, and finishes in an inward facing square, using formation control, collision avoidance, and differential drive kinematics.</p></div>
+</div>
+
+<h2>Key numbers</h2>
+<div class="stats">
+<div class="stat"><b>4</b><span>Identical robots, each about 80 mm across</span></div>
+<div class="stat"><b>0.9 mm</b><span>Mean tracker position error in simulation (1.4 mm worst)</span></div>
+<div class="stat"><b>100 mm</b><span>Closest approach between robots in simulation, with no collisions</span></div>
+<div class="stat"><b>$313</b><span>Parts and tools for all four robots</span></div>
+</div>
+
+<h2>Robot design</h2>
+<p>Each robot has an ESP32-C3 SuperMini, a DRV8833 motor driver, two N20 gear motors in differential drive, and a 500 mAh LiPo with an onboard USB-C charger and power switch, on two 80 mm PETG plates. I modeled every purchased part, routed all 15 wires, and ran an interference check in Fusion before printing. The motor wall holes and axle height are set so the wheels and both ball casters touch the same ground plane, level to within 0.07 mm in CAD.</p>
+<div class="figs">
+<figure><img src="/images/s_cad_top.png" alt="Top view of the robot with the ArUco marker"><figcaption>Top view: the 36 mm ArUco marker the overhead camera tracks.</figcaption></figure>
+<figure><img src="/images/s_cad_side.png" alt="Side view of the robot showing the wheels, casters, and wiring layers"><figcaption>Side view: wheels and casters on one ground line, wiring in layers between the decks.</figcaption></figure>
+<figure><img src="/images/s_cad_lower.png" alt="Lower deck with the two motors in their printed walls"><figcaption>Lower deck: both motors clamped in printed walls beside the battery bay.</figcaption></figure>
+<figure><img src="/images/s_cad_bottom.png" alt="Bottom view of the robot showing the ball casters and wheel notches"><figcaption>Bottom view: front and rear ball casters and the wheel notches.</figcaption></figure>
+<figure><img src="/images/s_cad_electronics.png" alt="Electronics hanging under the top plate"><figcaption>Electronics hang under the top plate so the marker area stays flat.</figcaption></figure>
+</div>
+
+<h2>How it works</h2>
+<div class="steps">
+<div class="step"><span class="label">01 · TRACKING</span><h3>Overhead camera</h3><p>An OpenCV ArUco tracker reads each robot&#x27;s position and heading from its marker. On a laptop webcam test, a stationary marker jittered only 0.05 to 0.2 mm at close range.</p></div>
+<div class="step"><span class="label">02 · CONTROLLER</span><h3>Swarm brain</h3><p>A Python controller on the laptop turns every robot&#x27;s pose into left and right wheel speeds for formations and collision avoidance. Motors have no encoders because the camera closes the position loop.</p></div>
+<div class="step"><span class="label">03 · FIRMWARE</span><h3>ESP32 robots</h3><p>Each robot joins WiFi, receives wheel speed commands over UDP, broadcasts a status packet every second so the laptop can find it, and stops its motors if no command arrives for 300 ms.</p></div>
+</div>
+
+<h2>Fabrication</h2>
+<p>I printed the first chassis plates and wheels in PETG on my own printer. The plates came out flat and accurate; the wheels need a support free orientation and stringing tuning, and a tolerance test for the motor shaft bore is next.</p>
+<div class="figs">
+<figure><img src="/images/s_slice.jpg" alt="Both chassis plates sliced in Creality Print"><figcaption>Both plates sliced in Creality Print: about 1 hour and 24 g of PETG.</figcaption></figure>
+<figure><img src="/images/s_print_bed.jpg" alt="Printed plates and wheels on the printer bed"><figcaption>On the bed after printing, with brims and wheel supports.</figcaption></figure>
+<figure><img src="/images/s_print_parts.jpg" alt="Printed plates and wheels after cleanup"><figcaption>Upper and lower plates and two wheels, cleaned up.</figcaption></figure>
+</div>
+
+<h2>Bench testing</h2>
+<p>I spin tested six motors and measured their no load current at 5 V (mean 25.1 mA, range 23.5 to 26.3 mA), then paired them into left and right sets by current. After soldering the boards and flashing the firmware, the laptop drove both motors over WiFi through the full chain. Getting there meant finding a shorted driver board, miswired signal lines, a loose motor lead, and a firmware bug where the WiFi transmit power was set after connecting instead of before.</p>
+<div class="figs">
+<figure><img src="/images/s_bench_usb.jpg" alt="Breadboard with the ESP32, motor driver, and two motors powered over USB"><figcaption>First WiFi motor test, powered over USB through the ESP32.</figcaption></figure>
+<figure><img src="/images/s_bench_battery.jpg" alt="Breadboard with the battery, charger, and power switch wired in"><figcaption>Battery, charger, and power switch wired in. Running the WiFi firmware on battery is the current challenge.</figcaption></figure>
+</div>
+
+<h2>Next steps</h2>
+<p>Fix battery power, calibrate motor speeds, assemble robot 1 on its chassis and drive it under a mounted overhead webcam, then build robots 2 to 4 and run the simulated behaviors on real hardware. Longer term, I want to move toward search and rescue with onboard mapping sensors and sensors for finding victims.</p>
+
+    </div>
+    <a class="back" href="/projects/">← All projects</a>
+</div>
+</div>
+<footer>
+    <div class="footer-content">
+        <div class="links">
+            <a href="/"><span>Home</span></a>
+            <a href="/projects/"><span>Projects</span></a>
+            <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+        </div>
+    </div>
+    <div class="license">
+        <p>Rohan Darsi · Mechanical Engineering, UIUC · Class of 2028</p>
+        <p>Site built on the FreeToEngineer portfolio template © 2025 by lowinertia.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1">CC BY 4.0</a></p>
+    </div>
+</footer>
+</body>
+</html>
