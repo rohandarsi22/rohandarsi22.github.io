@@ -40,7 +40,7 @@
         </div>
         <div class="skills-card">
             <h2>Skills Used</h2>
-            <div class="skills-list"><span class="skill">Fusion 360</span><span class="skill">MuJoCo simulation</span><span class="skill">Python</span><span class="skill">OpenCV (ArUco tracking)</span><span class="skill">ESP32 firmware (C++)</span><span class="skill">Soldering and bench testing</span><span class="skill">3D printing</span></div>
+            <div class="skills-list"><span class="skill">Fusion 360</span><span class="skill">Isaac Sim and MuJoCo simulation</span><span class="skill">Python</span><span class="skill">OpenCV (ArUco tracking)</span><span class="skill">ESP32 firmware (C++)</span><span class="skill">Soldering and bench testing</span><span class="skill">3D printing</span></div>
         </div>
     </div>
     <div class="content">
@@ -50,15 +50,15 @@
 
 <h2>Simulation</h2>
 <div class="video-row">
-<video src="/images/swarm_sim.mp4" poster="/images/s_sim_poster.jpg" style="width:480px" muted loop playsinline controls preload="metadata" aria-label="Video of four simulated robots moving through six formations in MuJoCo"></video>
-<div><p>I built a MuJoCo simulation of four robots from the Fusion CAD, with the camera in the loop: the controller only sees what a simulated overhead camera detects. In 41 seconds the swarm forms a square, swaps diagonal corners through the middle, lines up, forms an outward facing diamond, rotates as a circle, and finishes in an inward facing square, using formation control, collision avoidance, and differential drive kinematics.</p></div>
+<video src="/images/swarm_isaac.mp4" poster="/images/s_isaac_poster.jpg" style="width:480px" muted loop playsinline controls preload="metadata" aria-label="Video of four simulated robots moving through six formations in NVIDIA Isaac Sim, with the overhead camera view in the corner"></video>
+<div><p>I simulated all four robots in NVIDIA Isaac Sim, built from the Fusion CAD with PhysX physics and RTX rendering, with the camera in the loop: the controller only sees what a simulated overhead camera detects, shown in the corner of the video. In 37 seconds the swarm forms a square, swaps diagonal corners through the middle, lines up, forms an outward facing diamond, rotates as a circle, and finishes in an inward facing square, using formation control, collision avoidance, and differential drive kinematics. The same controller also runs unchanged in an earlier MuJoCo version of the simulation.</p></div>
 </div>
 
 <h2>Key numbers</h2>
 <div class="stats">
 <div class="stat"><b>4</b><span>Identical robots, each about 80 mm across</span></div>
-<div class="stat"><b>0.9 mm</b><span>Mean tracker position error in simulation (1.4 mm worst)</span></div>
-<div class="stat"><b>100 mm</b><span>Closest approach between robots in simulation, with no collisions</span></div>
+<div class="stat"><b>0.25 mm</b><span>Mean tracker position error in simulation (0.76 mm worst)</span></div>
+<div class="stat"><b>102 mm</b><span>Closest approach between robots in simulation, with no collisions</span></div>
 <div class="stat"><b>$313</b><span>Parts and tools for all four robots</span></div>
 </div>
 
