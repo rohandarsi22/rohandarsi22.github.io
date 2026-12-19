@@ -46,7 +46,16 @@
     <div class="content">
 
 <h2>Status</h2>
-<p>The CAD, simulation, and swarm controller are complete for version 1, and the first robot&#x27;s electronics drive both motors over WiFi on the bench. The current challenge is battery power: the setup runs the WiFi firmware over USB but not from the battery, so I am adding a 5 V converter to test whether a regulated supply fixes it. Next is assembling robot 1 on its printed chassis and driving it under real camera tracking.</p>
+<p>The CAD, simulation, and swarm controller are complete for version 1, and the first robot is built and driving. Robot 1 runs on its own battery with a soldered wiring harness inside the printed chassis, joins WiFi, and drives on the table from laptop commands. Next is calibrating its motor speeds, then building robots 2 to 4 and setting up the overhead camera.</p>
+
+<h2>First prototype</h2>
+<div class="video-row">
+<video src="/images/swarm_robot1_drive.mp4" poster="/images/s_robot1_drive_poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Video of the first assembled robot driving on a table, controlled from a laptop over WiFi"></video>
+<div><p>Robot 1 driving on battery, with the laptop sending keyboard drive commands over WiFi. Battery power that had failed in earlier tests now works with no extra converter: rebuilding the circuit on a new breadboard fixed it, which pointed to bad contacts in the old breadboard. I then moved everything into the chassis with a soldered harness, cutting each wire to length from the Fusion wiring model, and checked the power rails for shorts before the first power up.</p></div>
+</div>
+<div class="figs">
+<figure><img src="/images/s_robot1_assembled.jpg" alt="Assembled robot 1 with the slide switch on the upper plate and the battery in the lower deck"><figcaption>Robot 1 assembled: slide switch on the upper plate, battery and charger in the lower deck, brass standoffs between the plates.</figcaption></figure>
+</div>
 
 <h2>Simulation</h2>
 <div class="video-row">
@@ -88,14 +97,14 @@
 </div>
 
 <h2>Bench testing</h2>
-<p>I spin tested six motors and measured their no load current at 5 V (mean 25.1 mA, range 23.5 to 26.3 mA), then paired them into left and right sets by current. After soldering the boards and flashing the firmware, the laptop drove both motors over WiFi through the full chain. Getting there meant finding a shorted driver board, miswired signal lines, a loose motor lead, and a firmware bug where the WiFi transmit power was set after connecting instead of before.</p>
+<p>I spin tested six motors and measured their no load current at 5 V (mean 25.1 mA, range 23.5 to 26.3 mA), then paired them into left and right sets by current. After soldering the boards and flashing the firmware, the laptop drove both motors over WiFi through the full chain. Getting there meant finding a shorted driver board, miswired signal lines, a loose motor lead, a firmware bug where the WiFi transmit power was set after connecting instead of before, and a signal wire on the wrong ESP32 pin that made both motors run at power up. I found that last one by unplugging the four signal wires and adding them back one at a time.</p>
 <div class="figs">
 <figure><img src="/images/s_bench_usb.jpg" alt="Breadboard with the ESP32, motor driver, and two motors powered over USB"><figcaption>First WiFi motor test, powered over USB through the ESP32.</figcaption></figure>
-<figure><img src="/images/s_bench_battery.jpg" alt="Breadboard with the battery, charger, and power switch wired in"><figcaption>Battery, charger, and power switch wired in. Running the WiFi firmware on battery is the current challenge.</figcaption></figure>
+<figure><img src="/images/s_bench_battery.jpg" alt="Breadboard with the battery, charger, and power switch wired in"><figcaption>Battery, charger, and power switch wired in. This first layout would not run WiFi on battery; a rebuilt breadboard fixed it.</figcaption></figure>
 </div>
 
 <h2>Next steps</h2>
-<p>Fix battery power, calibrate motor speeds, assemble robot 1 on its chassis and drive it under a mounted overhead webcam, then build robots 2 to 4 and run the simulated behaviors on real hardware. Longer term, I want to move toward search and rescue with onboard mapping sensors and sensors for finding victims.</p>
+<p>Calibrate robot 1&#x27;s motor speeds, test how it behaves as the battery runs low, and secure the boards and battery for vibration. Then build robots 2 to 4, mount the overhead webcam over a test arena, add the ArUco markers, and run the simulated behaviors on real hardware. Longer term, I want to move toward search and rescue with onboard mapping sensors and sensors for finding victims.</p>
 
     </div>
     <a class="back" href="/projects/">← All projects</a>
