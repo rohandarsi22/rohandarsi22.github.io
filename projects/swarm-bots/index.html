@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SWARM Bots: four small robots that coordinate as a swarm | Rohan Darsi</title>
-    <meta name="description" content="A personal project to build four small, identical robots that coordinate with each other, as a scaled down demonstration of a robot swarm for search a">
+    <meta name="description" content="A personal project to build four small, identical robots that coordinate with each other, as a scaled down demonstration of a robot swarm for search and rescue. All four are built and run formations on their own.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
     <div class="summary">
         <img src="/images/s_cad_iso.png" class="contain" alt="SWARM Bots robot assembly in Fusion 360 with the ArUco marker on the top plate">
         <div class="title-header"><h1>SWARM Bots: four small robots that coordinate as a swarm</h1></div>
-        <p class="meta">Personal project · Nov 2026 to present · In progress</p>
+        <p class="meta">Personal project · Nov 2026 to present · Version 1 complete</p>
         <div class="project-description">
             <h2>Project Overview</h2>
             <p>A personal project to build four small, identical robots that coordinate with each other, as a scaled down demonstration of a robot swarm for search and rescue. An overhead webcam tracks an ArUco marker on each robot, a laptop runs the swarm controller, and each robot receives its wheel speed commands over WiFi. Using an overhead camera for localization sidesteps the hardest swarm problem, each robot knowing where it is, so the robots stay cheap and the work can focus on coordination.</p>
@@ -46,7 +46,19 @@
     <div class="content">
 
 <h2>Status</h2>
-<p>The CAD, simulation, and swarm controller are complete for version 1, and the first robot is built and driving. Robot 1 runs on its own battery with a soldered wiring harness inside the printed chassis, joins WiFi, and drives on the table from laptop commands. Next is calibrating its motor speeds, then building robots 2 to 4 and setting up the overhead camera.</p>
+<p>Version 1 is complete. All four robots are built, run on their own batteries, and drive formations together with no one steering them. On December 22, 2026 they ran the full sequence on my desk from start to finish without a robot being stopped or freed by hand.</p>
+
+<h2>The real swarm</h2>
+<div class="video-row">
+<video src="/images/swarm_v1_run.mp4" poster="/images/s_v1_poster.jpg" style="width:100%" muted loop playsinline controls preload="metadata" aria-label="Overhead webcam video of the four real robots driving into a square, spreading out, lining up, circling twice, and finishing in a square facing the center"></video>
+<div><p>The four physical robots, seen by the overhead webcam that guides them. They form a square, spread out, line up, drive two laps of a circle, and finish in a square facing the center, all in under two minutes. The colored arrows show the front of each robot, the crosses are its targets, and the white outline is the driving area, about 55 x 32 cm. If one robot falls behind on the circle, the other targets wait for it.</p>
+<p>There is no calibration step. The software works out the scale and camera tilt from the 36 mm markers on the robots, and checks which way each robot really drives from its first centimeter of motion. For safety, a robot stops if the camera loses its marker, it cannot drive further out of the area, and everything stops if a robot is stuck for 4 seconds.</p></div>
+</div>
+<div class="figs">
+<figure><img src="/images/s_v1_line.jpg" style="aspect-ratio:12/7" alt="Four robots in a line, seen from above"><figcaption>Line across the driving area.</figcaption></figure>
+<figure><img src="/images/s_v1_circle.jpg" style="aspect-ratio:12/7" alt="Four robots driving around a circle, seen from above"><figcaption>First lap of the circle.</figcaption></figure>
+<figure><img src="/images/s_v1_center.jpg" style="aspect-ratio:12/7" alt="Four robots in a square with their fronts toward the middle"><figcaption>Final square, facing the center.</figcaption></figure>
+</div>
 
 <h2>First prototype</h2>
 <div class="video-row">
@@ -57,18 +69,28 @@
 <figure><img src="/images/s_robot1_assembled.jpg" alt="Assembled robot 1 with the slide switch on the upper plate and the battery in the lower deck"><figcaption>Robot 1 assembled: slide switch on the upper plate, battery and charger in the lower deck, brass standoffs between the plates.</figcaption></figure>
 </div>
 
+<h2>Building robots 2 to 4</h2>
+<p>Going from one robot to four turned up problems the first build did not have:</p>
+<ul>
+<li><b>Wheel fit:</b> the first wheels had a 3.4 mm bore and slid off the motor shafts, and 3.2 mm was too tight. A 3.3 mm D bore, 2.8 mm across the flat, is the right fit.</li>
+<li><b>Dead robot:</b> robot 2 charged but would not turn on. The cause was a bad solder joint on the charger ground pin.</li>
+<li><b>No drive:</b> robot 3 joined WiFi but neither wheel turned. Its motor driver light was off, which pointed to a power joint on the driver board.</li>
+<li><b>Lost traction:</b> one robot would not move on the desk because its wheels sat slightly off the surface and the ball casters carried the weight.</li>
+<li><b>Motor direction:</b> some motors ran backward, so the firmware now stores directions for each robot and picks them from its ID.</li>
+</ul>
+
 <h2>Simulation</h2>
 <div class="video-row">
 <video src="/images/swarm_isaac.mp4" poster="/images/s_isaac_poster.jpg" style="width:480px" muted loop playsinline controls preload="metadata" aria-label="Video of four simulated robots moving through six formations in NVIDIA Isaac Sim, with the overhead camera view in the corner"></video>
-<div><p>I simulated all four robots in NVIDIA Isaac Sim, built from the Fusion CAD with PhysX physics and RTX rendering, with the camera in the loop: the controller only sees what a simulated overhead camera detects, shown in the corner of the video. In 37 seconds the swarm forms a square, swaps diagonal corners through the middle, lines up, forms an outward facing diamond, rotates as a circle, and finishes in an inward facing square, using formation control, collision avoidance, and differential drive kinematics. The same controller also runs unchanged in an earlier MuJoCo version of the simulation.</p></div>
+<div><p>Before building the hardware for all four, I simulated the swarm in NVIDIA Isaac Sim, built from the Fusion CAD with PhysX physics and RTX rendering, with the camera in the loop: the controller only sees what a simulated overhead camera detects, shown in the corner of the video. In 37 seconds the swarm forms a square, swaps diagonal corners through the middle, lines up, forms an outward facing diamond, rotates as a circle, and finishes in an inward facing square, using formation control, collision avoidance, and differential drive kinematics, with no collisions and no two robots closer than 102 mm center to center. The same controller also runs unchanged in an earlier MuJoCo version of the simulation, and its formation and avoidance code now drives the real robots. The hardware run uses a slightly different set of moves. It has no diamond, and it skips trading corners because the desk area is too shallow for the robots to pass each other.</p></div>
 </div>
 
 <h2>Key numbers</h2>
 <div class="stats">
-<div class="stat"><b>4</b><span>Identical robots, each about 80 mm across</span></div>
+<div class="stat"><b>4</b><span>Identical robots built and running together, each about 80 mm across</span></div>
+<div class="stat"><b>5</b><span>Formations in one run on the real robots, in under 2 minutes</span></div>
 <div class="stat"><b>0.25 mm</b><span>Mean tracker position error in simulation (0.76 mm worst)</span></div>
-<div class="stat"><b>102 mm</b><span>Closest approach between robots in simulation, with no collisions</span></div>
-<div class="stat"><b>$313</b><span>Parts and tools for all four robots</span></div>
+<div class="stat"><b>$313</b><span>Robot parts, tools, and spares, not counting the 3D printer and filament</span></div>
 </div>
 
 <h2>Robot design</h2>
@@ -83,13 +105,13 @@
 
 <h2>How it works</h2>
 <div class="steps">
-<div class="step"><span class="label">01 · TRACKING</span><h3>Overhead camera</h3><p>An OpenCV ArUco tracker reads each robot&#x27;s position and heading from its marker. On a laptop webcam test, a stationary marker jittered only 0.05 to 0.2 mm at close range.</p></div>
-<div class="step"><span class="label">02 · CONTROLLER</span><h3>Swarm brain</h3><p>A Python controller on the laptop turns every robot&#x27;s pose into left and right wheel speeds for formations and collision avoidance. Motors have no encoders because the camera closes the position loop.</p></div>
+<div class="step"><span class="label">01 · TRACKING</span><h3>Overhead camera</h3><p>A webcam above the desk sees all four robots, and an OpenCV ArUco tracker reads each one&#x27;s position and heading from its marker. In an early close range test, a stationary marker jittered only 0.05 to 0.2 mm.</p></div>
+<div class="step"><span class="label">02 · CONTROLLER</span><h3>Swarm brain</h3><p>A Python controller on the laptop turns every robot&#x27;s pose into left and right wheel speeds for formations and collision avoidance. Motors have no encoders because the camera closes the position loop. If a robot does not move, the controller pushes harder until it does.</p></div>
 <div class="step"><span class="label">03 · FIRMWARE</span><h3>ESP32 robots</h3><p>Each robot joins WiFi, receives wheel speed commands over UDP, broadcasts a status packet every second so the laptop can find it, and stops its motors if no command arrives for 300 ms.</p></div>
 </div>
 
 <h2>Fabrication</h2>
-<p>I printed the first chassis plates and wheels in PETG on my own printer. The plates came out flat and accurate; the wheels need a support free orientation and stringing tuning, and a tolerance test for the motor shaft bore is next.</p>
+<p>I printed the chassis plates and wheels in PETG on my own printer. The plates came out flat with clean edges. The first wheels were rough from their supports and loose on the motor shafts, so I tested smaller bores until 3.3 mm fit.</p>
 <div class="figs">
 <figure><img src="/images/s_slice.jpg" alt="Both chassis plates sliced in Creality Print"><figcaption>Both plates sliced in Creality Print: about 1 hour and 24 g of PETG.</figcaption></figure>
 <figure><img src="/images/s_print_bed.jpg" alt="Printed plates and wheels on the printer bed"><figcaption>On the bed after printing, with brims and wheel supports.</figcaption></figure>
@@ -104,7 +126,7 @@
 </div>
 
 <h2>Next steps</h2>
-<p>Calibrate robot 1&#x27;s motor speeds, test how it behaves as the battery runs low, and secure the boards and battery for vibration. Then build robots 2 to 4, mount the overhead webcam over a test arena, add the ArUco markers, and run the simulated behaviors on real hardware. Longer term, I want to move toward search and rescue with onboard mapping sensors and sensors for finding victims.</p>
+<p>Add steady lighting over the desk, since motion blur still hides a marker for a moment now and then. Then measure each robot&#x27;s motor speeds on the floor, test how they behave as the batteries run low, and secure the boards and batteries against vibration. Longer term, I want to move toward search and rescue, with sensors for mapping onboard and for finding victims.</p>
 
     </div>
     <a class="back" href="/projects/">← All projects</a>
