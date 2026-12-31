@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D printed robot joint with a 15:1 cycloidal gearbox | Rohan Darsi</title>
+    <meta name="description" content="A 3D printed robot joint with a 15:1 cycloidal gearbox on a NEMA 17 stepper motor, with measured torque and backlash compared to predictions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/custom.css">
+    <script src="/assets/js/script.js"></script>
+</head>
+<body>
+<nav>
+    <div class="left"><a href="/">Rohan Darsi</a></div>
+    <div class="right desktop-nav">
+        <a href="/"><span>Home</span></a>
+        <a href="/projects/"><span>Projects</span></a>
+        <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle menu"><i class="fa fa-bars fa-2x"></i></button>
+    <div class="mobile-nav">
+        <a href="/"><span>Home</span></a>
+        <a href="/projects/"><span>Projects</span></a>
+        <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+    </div>
+</nav>
+<div class="page">
+<div class="post-view">
+    <div class="summary">
+        <img src="/images/rj_hero.jpg" alt="Exploded view of the 3D printed cycloidal gearbox joint">
+        <div class="title-header"><h1>3D printed robot joint with a 15:1 cycloidal gearbox</h1></div>
+        <p class="meta">Personal project · Dec 2026</p>
+        <div class="project-description">
+            <h2>Project Overview</h2>
+            <p>A motorized robot joint built around a cycloidal gearbox I 3D printed. Two lobed discs roll inside a ring of 16 steel pins and turn the arm once for every 15 turns of a NEMA 17 stepper motor. I modeled the parts in Fusion 360, reworked the fits until it ran smoothly, then measured its torque and backlash against the predictions.</p>
+        </div>
+        <div class="skills-card">
+            <h2>Skills Used</h2>
+            <div class="skills-list"><span class="skill">Fusion 360</span><span class="skill">Cycloidal gearing</span><span class="skill">Fit and tolerance testing</span><span class="skill">3D printing (PETG)</span><span class="skill">Stepper motor control</span><span class="skill">Soldering and wiring</span><span class="skill">Torque and backlash testing</span></div>
+        </div>
+    </div>
+    <div class="content">
+
+<h2>Demo</h2>
+<div class="video-row">
+<video src="/images/rj_demo.mp4" poster="/images/rj_demo_poster.jpg" style="width:560px" autoplay muted loop playsinline controls preload="metadata" aria-label="Video of the printed robot joint swinging its arm 60 degrees to each side and stopping upright"></video>
+<div><p>The finished joint swinging its arm 60° to each side at 60° per second, then stopping upright. An ESP32 sends the steps. The housing, gearbox discs, cam, flange, cover, and arm are all printed in PETG.</p></div>
+</div>
+
+<h2>Key numbers</h2>
+<div class="stats">
+<div class="stat"><b>15:1</b><span>Reduction in one stage, with 15 lobes on each disc and 16 ring pins</span></div>
+<div class="stat"><b>1.33 N·m</b><span>Peak output torque, average of two runs (predicted 1.7)</span></div>
+<div class="stat"><b>1.3°</b><span>Backlash at the arm, ±0.2° (predicted 1.8°)</span></div>
+<div class="stat"><b>$92</b><span>Parts, clamps, and scale before tax, not counting the printer, filament, or electronics I already had</span></div>
+</div>
+
+<h2>How it works</h2>
+<div class="video-row">
+<video src="/images/rj_exploded.mp4" style="width:560px" muted loop autoplay playsinline controls preload="metadata" aria-label="Animation of the gearbox coming apart into labeled parts and going back together"></video>
+<div><p>The motor turns a cam whose two bearing seats sit 1.5 mm off center, so each disc wobbles as it spins. A disc has 15 lobes but the ring has 16 pins, so every motor turn walks the disc back by one lobe, or 1/15 of a turn. Six output pins pass through larger holes in the discs, which cancels the wobble and carries only the slow rotation to the arm.</p>
+<p>The two discs are half a turn apart so their off-center weight balances and the load is shared across the ring.</p></div>
+</div>
+<div class="figs wide">
+<figure><img src="/images/rj_section.png" alt="Cross section of the gearbox showing the cam, two offset discs, ring pins, output flange, cover, and arm"><figcaption>Section through the stack. Gray is steel pins and white blocks are bearings. Heights are in mm from the motor face.</figcaption></figure>
+</div>
+
+<h2>Design</h2>
+<p>I modeled six parts in Fusion 360: disc, cam, housing, output flange, cover, and arm. The disc outline came in as a calculated curve, and the rest is sketched and extruded around the bearings and the 5 mm steel pins. The assembly had no clashes in Fusion before I printed the housing.</p>
+<div class="figs">
+<figure><img src="/images/rj_cad_disc.jpg" alt="Fusion 360 model of a 15 lobe disc inside a ring of 16 pins"><figcaption>Disc and ring pins. The six holes are larger than the output pins to allow for the wobble.</figcaption></figure>
+<figure><img src="/images/rj_cad_cam.jpg" alt="Section view of the cam in Fusion 360 showing its stepped, off-center seats"><figcaption>Cam section. The two bearing seats are offset in opposite directions around the motor shaft.</figcaption></figure>
+<figure><img src="/images/rj_cad_housing.jpg" alt="Front view of the housing in Fusion 360 with 16 pin sockets and the motor opening"><figcaption>Housing, with 16 pin sockets, motor mount, and a foot to clamp to a table.</figcaption></figure>
+</div>
+
+<h2>Getting the fits right</h2>
+<p>Most of the work was in the fits. My first sizes were too tight in almost every place where a printed hole meets steel, so I printed small test pieces and used them to choose sizes.</p>
+<div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+<div class="step"><span class="label">DISCS</span><h3>Lobe gap: 0.12 to 0.20 mm</h3><p>The first disc had to be pushed around the pin ring. I reprinted it with a 0.20 mm gap, accepting more predicted backlash (1.8° instead of 1.1°) for a gearbox that turns.</p></div>
+<div class="step"><span class="label">CAM</span><h3>Shaft hole: 5.1 to 5.3 mm</h3><p>The first cam would not go on the 5 mm motor shaft. A test block with three hole sizes showed that 5.3 mm fit best. I also took the bearing seats from 14.95 to 14.8 mm.</p></div>
+<div class="step"><span class="label">FLANGE</span><h3>Pin sockets: 5.2 to 5.3 mm</h3><p>At 5.2 mm I broke the flange driving a pin in. At 5.4 mm the pins went in easily but fell out when I turned it over. 5.3 mm holds them.</p></div>
+<div class="step"><span class="label">COVER</span><h3>Ring sockets: 5.3 to 5.5 mm</h3><p>The same pins needed bigger holes here, because all 16 have to line up at once. A thin test ring caught this before a print of almost 5 hours.</p></div>
+</div>
+
+<h2>Build</h2>
+<div class="figs">
+<figure><img src="/images/rj_discs.jpg" alt="Housing with 16 steel ring pins, the second lobed disc, and six output pins in place"><figcaption>Both discs in the ring, with the six output pins passing through them.</figcaption></figure>
+<figure><img src="/images/rj_flange.jpg" alt="Output flange sitting on the gearbox before the cover goes on"><figcaption>Output flange on, before the cover.</figcaption></figure>
+<figure><img src="/images/rj_closed.jpg" alt="Closed gearbox with eight cover screws and the large output bearing visible"><figcaption>Closed up. The large bearing in the cover supports the output.</figcaption></figure>
+</div>
+
+<h2>Electronics</h2>
+<p>An ESP32-C3 drives the motor through an A4988 stepper driver on a 12 V supply, with 16 microsteps per step, which works out to about 133 microsteps per degree at the arm. The firmware takes typed commands for moves, sweeps, and the two tests below. I tried the motor on the open gearbox first at low current. Once the gearbox was closed that was not enough to move it, so I raised the current to about 1 A.</p>
+<div class="figs">
+<figure><img src="/images/rj_breadboard.jpg" alt="Breadboard with the A4988 driver and ESP32-C3 wired to the motor cable and 12 V connector"><figcaption>Final breadboard: A4988 driver on top, ESP32-C3 below, 12 V connector on the left.</figcaption></figure>
+<figure><img src="/images/rj_wiring.png" alt="Wiring diagram connecting the 12 V supply, A4988 driver, NEMA 17 motor, and ESP32-C3"><figcaption>Wiring between the ESP32-C3, the driver, the motor, and the 12 V supply.</figcaption></figure>
+</div>
+
+<h2>Testing</h2>
+<div class="steps">
+<div class="step"><span class="label">TORQUE</span><h3>1.33 N·m measured, 1.7 predicted</h3><p>I clamped the base to a table and had the arm press on a kitchen scale 100 mm from the center. The motor slipped at 1324 g on the first run and 1390 g on the second, which is 1.30 and 1.36 N·m.</p></div>
+<div class="step"><span class="label">BACKLASH</span><h3>1.3° measured, 1.8° predicted</h3><p>I brought the arm to the same angle from each side and photographed its pin against a ruler. The pin sat about 2.2 to 2.3 mm apart at 100 mm from the center.</p></div>
+</div>
+<div class="figs">
+<figure><img src="/images/rj_torque.jpg" alt="Arm with a printed wheel on its end over a kitchen scale, with the gearbox base clamped to the table"><figcaption>Torque test. A printed wheel on the arm&#x27;s pin keeps the contact point at 100 mm.</figcaption></figure>
+<figure><img src="/images/rj_backlash.jpg" alt="Pin at the end of the arm above a wooden ruler"><figcaption>Backlash test, reading the pin against the ruler.</figcaption></figure>
+</div>
+
+<h2>Why the torque came in low</h2>
+<p>The motor is rated for 0.45 N·m at 2 A. At 1 A with microstepping that drops to about 0.16 N·m, or 2.4 N·m after the 15:1 reduction if nothing were lost. I assumed 70% efficiency, which gives the 1.7 N·m prediction.</p>
+<p>The result has two possible explanations. If the current really was 1 A, the gearbox is about 56% efficient, which could come from the discs sliding on pins that cannot roll. If the 70% guess was right, the current was closer to 0.8 A. I set the current by eye on the driver&#x27;s knob, so I can&#x27;t tell which it is yet.</p>
+<p><strong>What I learned:</strong> a printed hole needs its own test at the same depth and the same number of pins as the real part. One pin in a shallow test hole felt fine, but the full-depth flange and the 16-pin cover did not. I would also measure the motor current before testing torque, because without it I can&#x27;t separate friction from a low current.</p>
+<p class="note">Limits: two torque runs and one backlash run. I left out an earlier 1237 g torque run because I wasn&#x27;t watching whether the motor slipped. The weight of the arm and wheel is included in the scale readings. Moving a weight around the scale did not change its reading.</p>
+
+<h2>Next steps</h2>
+<p>Measure the motor current with a multimeter and repeat the torque test to find the real efficiency. After that, try ring pins that can roll, to see how much of the loss is sliding friction.</p>
+
+    </div>
+    <a class="back" href="/projects/">← All projects</a>
+</div>
+</div>
+<footer>
+    <div class="footer-content">
+        <div class="links">
+            <a href="/"><span>Home</span></a>
+            <a href="/projects/"><span>Projects</span></a>
+            <a href="/assets/resume/resume.pdf" target="_blank" rel="noopener noreferrer"><span>Resume</span></a>
+        </div>
+    </div>
+    <div class="license">
+        <p>Rohan Darsi · Mechanical Engineering, UIUC · Class of 2028</p>
+        <p>Site built on the FreeToEngineer portfolio template © 2025 by lowinertia.com, licensed under <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1">CC BY 4.0</a></p>
+    </div>
+</footer>
+</body>
+</html>
