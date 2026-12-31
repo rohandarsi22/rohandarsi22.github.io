@@ -97,9 +97,8 @@
 
 <h2>Electronics</h2>
 <p>An ESP32-C3 drives the motor through an A4988 stepper driver on a 12 V supply, with 16 microsteps per step, which works out to about 133 microsteps per degree at the arm. The firmware takes typed commands for moves, sweeps, and the two tests below. I tried the motor on the open gearbox first at low current. Once the gearbox was closed that was not enough to move it, so I raised the current to about 1 A.</p>
-<div class="figs">
+<div class="figs" style="max-width:560px">
 <figure><img src="/images/rj_breadboard.jpg" alt="Breadboard with the A4988 driver and ESP32-C3 wired to the motor cable and 12 V connector"><figcaption>Final breadboard: A4988 driver on top, ESP32-C3 below, 12 V connector on the left.</figcaption></figure>
-<figure><img src="/images/rj_wiring.png" alt="Wiring diagram connecting the 12 V supply, A4988 driver, NEMA 17 motor, and ESP32-C3"><figcaption>Wiring between the ESP32-C3, the driver, the motor, and the 12 V supply.</figcaption></figure>
 </div>
 
 <h2>Testing</h2>
